@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Mono, DM_Sans, Space_Grotesk } from "next/font/google";
 
 import { MotionProvider } from "@/components/portfolio/motion-provider";
+import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -22,10 +23,42 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "600"],
 });
 
+const title = `${site.name} — Product Designer`;
+
 export const metadata: Metadata = {
-  title: "Vijay Kumar — Product Designer",
-  description:
-    "Lead Product Designer for enterprise B2B and complex workflows. 15 years of experience, open to senior and lead product design roles.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: title,
+    template: `%s · ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: site.name,
+    title,
+    description: site.description,
+    url: "/",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Vijay Kumar — Lead Product Designer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.description,
+    images: ["/opengraph-image"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#faf9f5",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

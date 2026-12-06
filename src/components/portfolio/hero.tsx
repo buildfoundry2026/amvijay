@@ -96,7 +96,7 @@ export function Hero() {
         className="relative z-10 flex flex-col gap-[13px] text-black"
       >
         <p className="text-lg/[22px]">{site.greeting}</p>
-        <p className="text-xs/4">
+        <p className="text-base leading-6 text-neutral-700">
           {site.role}
           <br />
           {site.availability}

@@ -18,10 +18,33 @@ import { SiteFooter } from "@/components/portfolio/site-footer";
 import { pagePadding } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+const caseStudy01Title = "From a fertilizer catalog to a service-to-sales platform";
+const caseStudy01Description =
+  "Case study: designing the Farmer Services system across Yara FarmCare, FieldForce, and the Admin Portal.";
+
 export const metadata: Metadata = {
-  title: "From a fertilizer catalog to a service-to-sales platform · Vijay Kumar",
-  description:
-    "Case study: designing the Farmer Services system across Yara FarmCare, FieldForce, and the Admin Portal.",
+  title: caseStudy01Title,
+  description: caseStudy01Description,
+  openGraph: {
+    type: "article",
+    title: caseStudy01Title,
+    description: caseStudy01Description,
+    url: "/case-study01",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Vijay Kumar — Lead Product Designer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: caseStudy01Title,
+    description: caseStudy01Description,
+    images: ["/opengraph-image"],
+  },
 };
 
 const container = cn(

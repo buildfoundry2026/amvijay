@@ -22,10 +22,33 @@ import { SiteFooter } from "@/components/portfolio/site-footer";
 import { pagePadding } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+const caseStudy02Title = "A self-serve B2B ordering ecosystem around an asynchronous ERP";
+const caseStudy02Description =
+  "Case study: designing Yara's Dealer Ordering System inside the YaraConnect app, on top of a one-way SunSystems ERP.";
+
 export const metadata: Metadata = {
-  title: "A self-serve B2B ordering ecosystem around an asynchronous ERP · Vijay Kumar",
-  description:
-    "Case study: designing Yara's Dealer Ordering System inside the YaraConnect app, on top of a one-way SunSystems ERP.",
+  title: caseStudy02Title,
+  description: caseStudy02Description,
+  openGraph: {
+    type: "article",
+    title: caseStudy02Title,
+    description: caseStudy02Description,
+    url: "/case-study02",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Vijay Kumar — Lead Product Designer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: caseStudy02Title,
+    description: caseStudy02Description,
+    images: ["/opengraph-image"],
+  },
 };
 
 const container = cn(

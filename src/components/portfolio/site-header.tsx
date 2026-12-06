@@ -7,10 +7,10 @@ import { easeOutExpo, pagePadding, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { id: "home", label: "Home" },
-  { id: "work", label: "Selected works" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", hideBelowMd: true },
+  { id: "work", label: "Selected works", hideBelowMd: true },
+  { id: "about", label: "About", hideBelowMd: true },
+  { id: "contact", label: "Contact", hideBelowMd: false },
 ] as const;
 
 type SectionId = (typeof links)[number]["id"];
@@ -55,26 +55,27 @@ export function SiteHeader() {
     >
       <div
         className={cn(
-          "mx-auto flex h-14 w-full max-w-[1729px] items-center justify-between gap-4",
+          "mx-auto flex h-14 w-full max-w-[1729px] items-center justify-between gap-3",
           pagePadding
         )}
       >
         <a
           href="#home"
-          className="shrink-0 text-base/5 text-neutral-800 transition-colors duration-300 hover:text-neutral-950"
+          className="inline-flex min-h-11 shrink-0 items-center text-sm text-neutral-800 transition-colors duration-300 hover:text-neutral-950 md:text-base/5"
         >
-          {site.name}
+          <span className="md:hidden">{site.name.split(" ")[0]}</span>
+          <span className="hidden md:inline">{site.name}</span>
         </a>
 
-        <nav aria-label="Primary">
-          <ul className="flex items-center gap-[clamp(0.75rem,2.5vw,3.5rem)] text-base/5 whitespace-nowrap">
-            {links.map(({ id, label }) => (
-              <li key={id}>
+        <nav aria-label="Primary" className="min-w-0">
+          <ul className="flex items-center gap-x-3 text-sm md:gap-[clamp(1rem,2.5vw,3.5rem)] md:text-base/5">
+            {links.map(({ id, label, hideBelowMd }) => (
+              <li key={id} className={cn(hideBelowMd && "hidden md:block")}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "true" : undefined}
                   className={cn(
-                    "transition-colors duration-300 hover:text-neutral-950",
+                    "inline-flex min-h-11 items-center transition-colors duration-300 hover:text-neutral-950",
                     active === id ? "text-neutral-700" : "text-neutral-500"
                   )}
                 >

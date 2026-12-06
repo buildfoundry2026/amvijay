@@ -13,10 +13,10 @@ import { easeOutExpo, pagePadding, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "#contact" },
-];
+  { label: "Home", href: "/", hideBelowMd: true },
+  { label: "About", href: "/#about", hideBelowMd: true },
+  { label: "Contact", href: "#contact", hideBelowMd: false },
+] as const;
 
 export function CaseStudyHeader() {
   const reduce = useReducedMotion();
@@ -36,26 +36,30 @@ export function CaseStudyHeader() {
     >
       <div
         className={cn(
-          "mx-auto flex h-14 w-full max-w-[1729px] items-center justify-between gap-4 text-base/5",
+          "mx-auto flex h-14 w-full max-w-[1729px] items-center justify-between gap-3 text-sm md:text-base/5",
           pagePadding,
           "pr-[clamp(1.5rem,4.844vw,5.234375rem)]"
         )}
       >
         <Link
           href="/"
-          className="shrink-0 text-neutral-700 transition-colors duration-300 hover:text-neutral-950"
+          className="inline-flex min-h-11 shrink-0 items-center text-neutral-700 transition-colors duration-300 hover:text-neutral-950"
         >
-          {site.name}
+          <span className="md:hidden">{site.name.split(" ")[0]}</span>
+          <span className="hidden md:inline">{site.name}</span>
         </Link>
 
-        <div className="flex items-center gap-[clamp(0.75rem,2.5vw,3.5rem)]">
+        <div className="flex min-w-0 items-center gap-3 md:gap-[clamp(1rem,2.5vw,3.5rem)]">
           <nav aria-label="Primary">
-            <ul className="flex items-center gap-[clamp(0.75rem,2.5vw,3.5rem)] whitespace-nowrap">
+            <ul className="flex items-center gap-x-3 md:gap-[clamp(1rem,2.5vw,3.5rem)]">
               {links.map((link) => (
-                <li key={link.label}>
+                <li
+                  key={link.label}
+                  className={cn(link.hideBelowMd && "hidden md:block")}
+                >
                   <Link
                     href={link.href}
-                    className="text-neutral-500 transition-colors duration-300 hover:text-neutral-950"
+                    className="inline-flex min-h-11 items-center text-neutral-500 transition-colors duration-300 hover:text-neutral-950"
                   >
                     {link.label}
                   </Link>
@@ -63,7 +67,7 @@ export function CaseStudyHeader() {
               ))}
             </ul>
           </nav>
-          <DownloadCvButton size="compact" />
+          <DownloadCvButton size="compact" className="max-md:px-2.5 max-md:py-2 max-md:text-xs" />
         </div>
       </div>
 
