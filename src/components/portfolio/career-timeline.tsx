@@ -42,10 +42,10 @@ const milestones: Milestone[] = [
   },
   {
     period: "2019 – 2020",
-    company: "ace turtle",
+    company: "Ace Turtle",
     logo: { src: "/images/career/ace-turtle.png", width: 117, height: 104, offsetX: -10 },
     story:
-      "I designed for the people behind the counter and inside the warehouse: order management, inventory, and fulfilment, so store staff spend less time fighting software.",
+      "I designed for the people behind the counter and inside the warehouse: order management, inventory, and fulfillment, so store staff spend less time fighting software.",
   },
   {
     period: "2020 – 2021",
@@ -166,7 +166,7 @@ function MilestoneEntry({
     >
       <motion.p
         style={{ y: dateY, opacity: fade }}
-        className="col-start-2 row-start-1 text-[clamp(1.5rem,2.08vw,2.25rem)] leading-[1.22] text-neutral-600 lg:col-start-1 lg:text-right"
+        className="font-display col-start-2 row-start-1 text-[clamp(1.5rem,2.08vw,2.25rem)] leading-[1.22] font-medium tracking-[-0.02em] text-neutral-600 lg:col-start-1 lg:text-right"
       >
         {milestone.period}
       </motion.p>
@@ -189,7 +189,7 @@ function MilestoneEntry({
 
       <motion.p
         style={{ y: contentY, opacity: fade }}
-        className="col-start-2 row-start-3 mt-7 self-start text-lg/[22px] text-neutral-500 lg:col-start-3 lg:row-start-2 lg:min-h-[290px]"
+        className="col-start-2 row-start-3 mt-7 self-start text-lg/[1.55] text-neutral-500 lg:col-start-3 lg:row-start-2 lg:min-h-[290px]"
       >
         {milestone.story}
       </motion.p>

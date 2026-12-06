@@ -19,7 +19,7 @@ import { pagePadding } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "From a fertilizer catalog to a service-to-sales platform · Vijay kumar",
+  title: "From a fertilizer catalog to a service-to-sales platform · Vijay Kumar",
   description:
     "Case study: designing the Farmer Services system across Yara FarmCare, FieldForce, and the Admin Portal.",
 };
@@ -30,19 +30,20 @@ const container = cn(
   "pr-[clamp(1.5rem,4.844vw,5.234375rem)]"
 );
 
-const sectionTitle = "text-2xl/[30px] text-neutral-700 lg:text-3xl/9";
+const sectionTitle =
+  "font-display text-2xl/[30px] font-medium tracking-[-0.02em] text-neutral-700 lg:text-3xl/9";
 const bigNumber = "text-5xl/[60px] text-neutral-700 lg:text-6xl/[72px]";
 
 const overview = [
-  { label: "Role", value: "Lead Product Designer:\nflows, IA, UI, copy" },
+  { label: "Role", value: "Lead Product Designer:\nflows, IA, UI, and copy" },
   {
     label: "Company",
-    value: "Yara Digital Farming,\nenterprise agronomy platform,\nIndonesia first",
+    value: "Yara Digital Farming,\nenterprise agronomy platform,\nThailand first",
   },
   {
     label: "Surfaces",
     value:
-      "Yara FarmCare (farmers)\nFieldforce (agronomists)\nAdmin Portal (Business teams)",
+      "Yara FarmCare (farmers)\nFieldForce (agronomists)\nAdmin Portal (business teams)",
   },
   { label: "Timeline", value: "4 design sprints\nJan–Mar 2026" },
   {
@@ -55,7 +56,7 @@ const successMetrics = [
   {
     seal: { src: "/images/case-study/seal-arrow.png", width: 75, height: 101 },
     value: "10–15%",
-    label: "of FarmCare GMV from services,\nyear-one targetGMV share",
+    label: "of FarmCare GMV from services,\nyear-one target share",
   },
   {
     seal: { src: "/images/case-study/seal-leaf.png", width: 76, height: 104 },
@@ -65,12 +66,12 @@ const successMetrics = [
   {
     seal: { src: "/images/case-study/seal-dollar.png", width: 73, height: 98 },
     value: "$268k",
-    label: "revenue target from soil health\n₹tests in 2026, across 260 MT",
+    label: "revenue target from soil health\ntests in 2026, across 260 MT",
   },
   {
     seal: { src: "/images/case-study/seal-smile.png", width: 76, height: 99 },
     value: "2×",
-    label: "six-month retention for\nservice users [confirm source]",
+    label: "six-month retention for\nservice users",
   },
 ];
 
@@ -105,11 +106,11 @@ type Solution = {
 // Mockup positions are percentages of the 731×484 image block in Paper.
 const solutions: Solution[] = [
   {
-    title: "Farmcare app",
+    title: "FarmCare app",
     description:
       "Farmers find a service, book it with pre-filled details, and see advice and recommended products afterwards.",
     color: "oklch(73.3% 0.105 213.2)",
-    actions: ["Appstore", "Playstore", "View figma flow"],
+    actions: ["App Store", "Play Store", "View Figma flow"],
     imageFirst: true,
     textInset: "lg:pl-[46px]",
     textGap: "gap-5",
@@ -125,11 +126,11 @@ const solutions: Solution[] = [
     },
   },
   {
-    title: "Feildforce app",
+    title: "FieldForce app",
     description:
-      "Agronomists accept, confirm a time, capture photos and notes, recommend products, and complete, one job at a time.",
+      "Agronomists accept, confirm a time, capture photos and notes, recommend products, and complete—one job at a time.",
     color: "oklch(74.2% 0.185 151.2)",
-    actions: ["Appstore", "Playstore", "View figma flow"],
+    actions: ["App Store", "Play Store", "View Figma flow"],
     imageFirst: false,
     textInset: "lg:pr-[46px]",
     textGap: "gap-[30px]",
@@ -147,15 +148,15 @@ const solutions: Solution[] = [
   {
     title: "Admin portal",
     description:
-      "Admins build the service catalogue, choose how each service is fulfilled, assign bookings, and track every status.",
+      "Admins build the service catalog, choose how each service is fulfilled, assign bookings, and track every status.",
     color: "oklch(59.6% 0.15 294.2)",
-    actions: ["Watch recording", "View figma flow"],
+    actions: ["Watch recording", "View Figma flow"],
     imageFirst: true,
     textInset: "lg:pl-[79px] lg:-mr-[33px]",
     textGap: "gap-[30px]",
     mockup: {
       src: "/images/case-study/admin-portal.png",
-      alt: "Admin portal, service catalogue dashboard",
+      alt: "Admin portal, service catalog dashboard",
       left: "24.62%",
       top: "13.02%",
       width: "50.89%",
@@ -181,7 +182,7 @@ function OutlineButton({ children, href }: { children: string; href?: string }) 
     <a
       href={href ?? "#"}
       {...(href && { target: "_blank", rel: "noopener noreferrer" })}
-      className="inline-flex rounded-[7px] p-3 text-sm/[18px] text-neutral-950 outline outline-1 outline-black transition-[background-color,color,transform] duration-300 hover:bg-neutral-950 hover:text-white active:scale-[0.97]"
+      className="font-mono inline-flex rounded-[7px] p-3 text-sm/[18px] text-neutral-950 outline outline-1 outline-black transition-[background-color,color,transform] duration-300 hover:bg-neutral-950 hover:text-white active:scale-[0.97]"
     >
       {children}
     </a>
@@ -200,7 +201,12 @@ function Stat({
   return (
     <div className="flex flex-col gap-[13px]">
       <CountUp value={value} className={bigNumber} />
-      <p className={cn("text-lg/[22px] whitespace-pre-line lg:text-2xl/[30px]", labelClassName)}>
+      <p
+        className={cn(
+          "font-mono text-lg/[22px] whitespace-pre-line lg:text-2xl/[30px]",
+          labelClassName
+        )}
+      >
         {label}
       </p>
     </div>
@@ -233,15 +239,15 @@ export default function CaseStudyPage() {
             </FloatingParallax>
           </StaggerItem>
           <StaggerItem>
-            <p className="text-lg/[22px] text-neutral-700 lg:text-2xl/[30px]">
-              country - Thailand
+            <p className="font-mono text-lg/[22px] text-neutral-700 lg:text-2xl/[30px]">
+              Thailand
             </p>
           </StaggerItem>
-          <h1 className="text-[clamp(2rem,3.47vw,3.75rem)] leading-[1.2] text-neutral-700">
+          <h1 className="font-display text-[clamp(2rem,3.47vw,3.75rem)] leading-[1.15] font-medium tracking-[-0.03em] text-neutral-700">
             <WordReveal lines={["From a fertilizer catalog to a", "service-to-sales platform."]} />
           </h1>
           <StaggerItem>
-            <p className="max-w-[1108px] text-base/[22px] text-neutral-500 lg:text-lg/[22px]">
+            <p className="max-w-[1108px] text-base/[1.55] text-neutral-500 lg:text-lg/[1.55]">
               I designed the Farmer Services system across Yara FarmCare, FieldForce, and
               the Admin Portal, so offline agronomist visits now leave a trail from
               request to sale.
@@ -258,8 +264,8 @@ export default function CaseStudyPage() {
           {overview.map((item) => (
             <StaggerItem key={item.label}>
               <dl className="flex flex-col gap-[13px]">
-                <dt className="text-neutral-400">{item.label}</dt>
-                <dd className="whitespace-pre-line text-neutral-600">{item.value}</dd>
+                <dt className="font-mono text-neutral-400">{item.label}</dt>
+                <dd className="font-mono whitespace-pre-line text-neutral-600">{item.value}</dd>
               </dl>
             </StaggerItem>
           ))}
@@ -267,11 +273,11 @@ export default function CaseStudyPage() {
 
         <section
           aria-labelledby="metrics-title"
-          className="mx-auto mt-20 w-full max-w-[967px] lg:mt-[116px]"
+          className="mx-auto mt-24 w-full max-w-[967px] lg:mt-[140px]"
         >
           <Reveal>
             <h2 id="metrics-title" className={cn(sectionTitle, "font-medium")}>
-              Achieved success metrics
+              Success metrics
             </h2>
           </Reveal>
           <Reveal
@@ -308,7 +314,7 @@ export default function CaseStudyPage() {
         <div className="mt-20 grid grid-cols-1 gap-12 lg:mt-[161px] lg:min-h-[235px] xl:h-[235px] lg:grid-cols-[repeat(2,minmax(0,685px))] lg:justify-center lg:gap-x-[124px]">
           <Reveal>
             <h2 className={sectionTitle}>The problem</h2>
-            <p className="mt-[29px] text-base/[22px] text-neutral-500 lg:text-lg/[22px]">
+            <p className="mt-[29px] text-base/[1.55] text-neutral-500 lg:text-lg/[1.55]">
               Agronomist visits and soil tests drove sales, but nobody could prove it.
               Requests arrived over WhatsApp, SMS, and LINE. Results sat in a check-in
               tool with no order data. Of 1,320 free soil tests since 2023, the business
@@ -321,10 +327,10 @@ export default function CaseStudyPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className={sectionTitle}>My role</h2>
-            <p className="mt-[29px] text-base/[22px] text-neutral-500 lg:text-lg/[22px]">
+            <p className="mt-[29px] text-base/[1.55] text-neutral-500 lg:text-lg/[1.55]">
               I led design across the farmer, agronomist, and admin experiences: service
               flows, information architecture, UI, and copy. I worked daily with the
-              product owner and business analyst, and with engineering and the Indonesia
+              product owner and business analyst, and with engineering and the Thailand
               commercial team.
             </p>
           </Reveal>
@@ -355,10 +361,10 @@ export default function CaseStudyPage() {
         <section aria-labelledby="journey-title" className="mt-16 lg:mt-[69px] lg:pl-[27px]">
           <Reveal>
             <h2 id="journey-title" className={sectionTitle}>
-              User journey (High level)
+              User journey (high level)
             </h2>
-            <p className="mt-[21px] max-w-[685px] text-base/[22px] text-neutral-500 lg:min-h-[78px] lg:text-lg/[22px]">
-              One catalogue that admins configure, one booking lifecycle, and three
+            <p className="mt-[21px] max-w-[685px] text-base/[1.55] text-neutral-500 lg:min-h-[78px] lg:text-lg/[1.55]">
+              One catalog that admins configure, one booking lifecycle, and three
               connected apps.
             </p>
           </Reveal>
@@ -370,7 +376,7 @@ export default function CaseStudyPage() {
 
         <DrawRule className="mt-16 lg:mt-[85px]" />
 
-        <section aria-labelledby="solution-title" className="mt-20 lg:mt-[141px] lg:pl-[59px]">
+        <section aria-labelledby="solution-title" className="mt-24 lg:mt-[160px] lg:pl-[59px]">
           <Reveal>
             <h2 id="solution-title" className={sectionTitle}>
               Solution
@@ -419,7 +425,7 @@ export default function CaseStudyPage() {
                   <h3 className="text-xl/[26px] text-neutral-500 lg:text-2xl/[30px]">
                     {solution.title}
                   </h3>
-                  <p className="max-w-[685px] text-base/[22px] text-neutral-500 lg:text-lg/[22px]">
+                  <p className="max-w-[685px] text-base/[1.55] text-neutral-500 lg:text-lg/[1.55]">
                     {solution.description}
                   </p>
                   <div className="flex flex-wrap gap-5">

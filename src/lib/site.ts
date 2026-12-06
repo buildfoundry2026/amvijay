@@ -1,5 +1,5 @@
 export const site = {
-  name: "Vijay kumar",
+  name: "Vijay Kumar",
   greeting: "Hi, I'm Vijay.",
   role: "Lead Product Designer · Enterprise B2B and complex workflows",
   availability: "15 years · Open to senior and lead product design roles",

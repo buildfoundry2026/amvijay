@@ -5,7 +5,7 @@ import { pagePadding, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const linkClass =
-  "w-fit text-neutral-700 underline-offset-4 transition-colors duration-300 hover:text-neutral-950 hover:underline";
+  "font-mono w-fit text-neutral-700 underline-offset-4 transition-colors duration-300 hover:text-neutral-950 hover:underline";
 
 export function SiteFooter() {
   return (
@@ -16,7 +16,7 @@ export function SiteFooter() {
           pagePadding
         )}
       >
-        <p className="max-w-[263px] text-neutral-700">
+        <p className="font-display max-w-[320px] text-lg/[24px] font-medium tracking-[-0.02em] text-neutral-800">
           Hiring for a senior or lead product design role? Let&apos;s talk.
         </p>
         <a href={`mailto:${site.email}`} className={linkClass}>

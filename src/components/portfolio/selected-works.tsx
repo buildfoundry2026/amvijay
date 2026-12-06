@@ -92,23 +92,25 @@ const dealerMockup: MockupLayer[] = [
 ];
 
 const works: Work[] = [
-  { color: "oklch(73.3% 0.105 213.2)", mockup: agronomistMockup, href: "/case-study01" },
   {
+    id: 0,
+    category: "Yara · FarmCare / FieldForce",
+    duration: "90 sec",
+    title: "Making the agronomist visit measurable",
+    color: "oklch(73.3% 0.105 213.2)",
+    mockup: agronomistMockup,
+    href: "/case-study01",
+  },
+  {
+    id: 1,
+    category: "Yara · Dealer Ordering System",
+    duration: "1 min",
+    title: "Architecting a self-serve B2B ordering ecosystem",
     color: "oklch(84.6% 0.157 92.2)",
     mockup: dealerMockup,
     href: "/case-study02",
-    title: "Architecting a Self-Serve B2B Ordering Ecosystem",
-    duration: "1 min",
   },
-  { color: "oklch(74.2% 0.185 151.2)" },
-  { color: "oklch(59.6% 0.15 294.2)" },
-].map((work, index) => ({
-  id: index,
-  category: "Enterprise SaaS · Agritech",
-  duration: "90 sec",
-  title: "Making the agronomist visit measurable",
-  ...work,
-}));
+];
 
 export function SelectedWorks() {
   return (
@@ -127,7 +129,7 @@ export function SelectedWorks() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "0px 0px -12% 0px" }}
         transition={{ duration: 0.8, ease: easeOutExpo }}
-        className="text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.2] text-neutral-300"
+        className="font-display text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.15] font-medium tracking-[-0.03em] text-neutral-300"
       >
         Selected works
       </motion.h2>
@@ -163,12 +165,12 @@ function WorkCard({ work }: { work: Work }) {
   return (
     <article className="group cursor-pointer">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-base/5 text-neutral-700">{work.category}</p>
-        <span className="flex h-5 w-[61px] shrink-0 items-center justify-center rounded-full text-xs/4 text-neutral-500 outline outline-1 outline-neutral-200">
+        <p className="font-mono text-base/5 text-neutral-700">{work.category}</p>
+        <span className="font-mono flex h-5 w-[61px] shrink-0 items-center justify-center rounded-full text-xs/4 text-neutral-500 outline outline-1 outline-neutral-200">
           {work.duration}
         </span>
       </div>
-      <h3 className="mt-[3px] text-xl/6 text-neutral-700 transition-colors duration-300 group-hover:text-neutral-950">
+      <h3 className="font-display mt-[3px] text-xl/6 font-medium tracking-[-0.02em] text-neutral-700 transition-colors duration-300 group-hover:text-neutral-950">
         {work.title}
       </h3>
       <div className="mt-[25px] aspect-731/484 overflow-hidden">

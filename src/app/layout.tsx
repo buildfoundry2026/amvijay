@@ -1,13 +1,25 @@
 import type { Metadata } from "next";
-import { DM_Mono } from "next/font/google";
+import { DM_Mono, DM_Sans, Space_Grotesk } from "next/font/google";
 
 import { MotionProvider } from "@/components/portfolio/motion-provider";
 import "./globals.css";
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
 
 const dmMono = DM_Mono({
   variable: "--font-dm-mono",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -18,10 +30,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmMono.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${dmMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
+    >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-white font-mono text-neutral-950"
+        className="flex min-h-full flex-col font-sans text-neutral-950"
       >
         <MotionProvider>{children}</MotionProvider>
       </body>

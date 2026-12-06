@@ -1,0 +1,8 @@
+---
+description: Portfolio UI, styling, and animation standards
+globs: src/**/*.{\{ts,tsx\}}
+---
+- Stack: Next.js App Router, Tailwind CSS, Lucide icons, Framer Motion.
+- Style: Classic, refined minimalism (subtle 1px borders, balanced negative space, crisp typography hierarchy).
+- Motion: Use Framer Motion spring physics (stiffness: 260, damping: 20) for card hovers and staggered blur-fade entrances on page load.
+- Responsiveness: Mobile-first grid spans (1 column on mobile, 3-column asymmetric Bento grid on desktop).

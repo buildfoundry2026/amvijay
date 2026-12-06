@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { id: "home", label: "Home" },
-  { id: "work", label: "Selected work" },
+  { id: "work", label: "Selected works" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -108,7 +108,7 @@ export function SiteHeader() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.4, ease: easeOutExpo }}
-              className="shrink-0 text-lg/[22px] text-black"
+              className="font-mono shrink-0 text-lg/[22px] text-black"
             >
               {site.name}
             </motion.a>
@@ -123,7 +123,7 @@ export function SiteHeader() {
             transition={{ duration: 0.4, ease: easeOutExpo }}
             aria-label="Primary"
           >
-            <ul className="flex gap-[clamp(1rem,3.24vw,3.5rem)] text-base/5 whitespace-nowrap">
+            <ul className="font-mono flex gap-[clamp(1rem,3.24vw,3.5rem)] text-base/5 whitespace-nowrap">
               {links.map(({ id, label }) => (
                 <li
                   key={id}

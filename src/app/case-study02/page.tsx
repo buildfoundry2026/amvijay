@@ -23,7 +23,7 @@ import { pagePadding } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "A self-serve B2B ordering ecosystem around an asynchronous ERP · Vijay kumar",
+  title: "A self-serve B2B ordering ecosystem around an asynchronous ERP · Vijay Kumar",
   description:
     "Case study: designing Yara's Dealer Ordering System inside the YaraConnect app, on top of a one-way SunSystems ERP.",
 };
@@ -34,12 +34,13 @@ const container = cn(
   "pr-[clamp(1.5rem,4.844vw,5.234375rem)]"
 );
 
-const sectionTitle = "text-2xl/[30px] text-neutral-700 lg:text-3xl/9";
-const bodyText = "text-base/[22px] text-neutral-500 lg:text-lg/[22px]";
+const sectionTitle =
+  "font-display text-2xl/[30px] font-medium tracking-[-0.02em] text-neutral-700 lg:text-3xl/9";
+const bodyText = "text-base/[1.55] text-neutral-500 lg:text-lg/[1.55]";
 const yellow = "bg-[oklch(84.6%_0.157_92.2)]";
 
 const overview = [
-  { label: "Role", value: "Lead product designer" },
+  { label: "Role", value: "Lead Product Designer" },
   { label: "Company", value: "Yara Digital Farming" },
   {
     label: "Surfaces",
@@ -47,13 +48,13 @@ const overview = [
   },
   {
     label: "Markets",
-    value: "Thailand first build.\nKenya, india as-is\njourney mapped",
+    value: "Thailand first build.\nKenya, India as-is\njourney mapped",
   },
-  { label: "Timeline", value: "Walkthrough Apr 2025,\npilot release Sept 2025," },
+  { label: "Timeline", value: "Walkthrough Apr 2025,\npilot release Sept 2025" },
 ];
 
 const goals = [
-  { goal: "Cut licence cost", measure: "71 Repsly licences retired, about USD 21k a year" },
+  { goal: "Cut license cost", measure: "71 Repsly licenses retired, about USD 21k a year" },
   {
     goal: "Better ordering experience",
     measure: "Dealer satisfaction from 7 to 8 out of 10 or higher",
@@ -70,7 +71,7 @@ const catalogGroups: ShowcaseGroup[] = [
   {
     notes: [
       {
-        text: "I separated the catalog into two primary tabs: Floor Load (individual bags/bottles,\nrepresenting 90% of Thai orders)",
+        text: "I separated the catalog into two primary tabs: Floor Load (individual bags/bottles,\nrepresenting 90% of Thai orders) and Sling.",
         x: 86.7,
         y: 12,
         textWidth: 265,
@@ -154,7 +155,7 @@ const cartGroups: ShowcaseGroup[] = [
   {
     notes: [
       {
-        text: "Truck-Sequence Cart: The warehouse loads trucks in the exact order items are listed. I designed the cart to function as a loading sequence, allowing dealers to manually shuffle line items so products meant for the back of the truck are loaded first. Truck license plates are prefilled from the previous order to reduce friction.",
+        text: "Truck-Sequence Cart: The warehouse loads trucks in the exact order the items are listed. I designed the cart to function as a loading sequence, allowing dealers to manually shuffle line items so products meant for the back of the truck are loaded first. Truck license plates are prefilled from the previous order to reduce friction.",
         x: 431.75,
         y: 0,
         textWidth: 481,
@@ -180,7 +181,7 @@ const cartGroups: ShowcaseGroup[] = [
     screens: [
       { src: img("cart-1"), alt: "Cart as a truck loading sequence", x: 0, y: 273, width: 280, height: 624 },
       { src: img("cart-2"), alt: "Reordering cart line items", x: 338, y: 273, width: 272, height: 606 },
-      { src: img("cart-3"), alt: "Prefilled truck licence plate", x: 668, y: 273, width: 270, height: 599 },
+      { src: img("cart-3"), alt: "Prefilled truck license plate", x: 668, y: 273, width: 270, height: 599 },
       { src: img("cart-4"), alt: "Order review before submitting", x: 996, y: 273, width: 270, height: 599 },
     ],
   },
@@ -278,7 +279,7 @@ function OutlineButton({ children, href }: { children: string; href?: string }) 
     <a
       href={href ?? "#"}
       {...(href && { target: "_blank", rel: "noopener noreferrer" })}
-      className="inline-flex rounded-[7px] p-3 text-sm/[18px] text-neutral-950 outline outline-1 outline-black transition-[background-color,color,transform] duration-300 hover:bg-neutral-950 hover:text-white active:scale-[0.97]"
+      className="font-mono inline-flex rounded-[7px] p-3 text-sm/[18px] text-neutral-950 outline outline-1 outline-black transition-[background-color,color,transform] duration-300 hover:bg-neutral-950 hover:text-white active:scale-[0.97]"
     >
       {children}
     </a>
@@ -301,7 +302,7 @@ export default function CaseStudyPage() {
             <FloatingParallax>
               <Image
                 src={img("hero")}
-                alt="Illustration of Yara's fertiliser supply chain, from warehouse and trucks to dealers"
+                alt="Illustration of Yara's fertilizer supply chain, from warehouse and trucks to dealers"
                 width={678}
                 height={452}
                 sizes="(min-width: 768px) 678px, 90vw"
@@ -312,22 +313,22 @@ export default function CaseStudyPage() {
           </StaggerItem>
           <div className="flex flex-col items-center gap-10">
             <StaggerItem>
-              <p className="text-lg/[22px] text-neutral-700 lg:text-2xl/[30px]">
-                country - All countries
+              <p className="font-mono text-lg/[22px] text-neutral-700 lg:text-2xl/[30px]">
+                All markets
               </p>
             </StaggerItem>
-            <h1 className="text-[clamp(2rem,3.47vw,3.75rem)] leading-[1.2] text-neutral-700">
+            <h1 className="font-display text-[clamp(2rem,3.47vw,3.75rem)] leading-[1.15] font-medium tracking-[-0.03em] text-neutral-700">
               <WordReveal
                 lines={[
-                  "Architecting a Self-Serve",
-                  "B2B Ordering Ecosystem Around",
-                  "an Asynchronous ERP",
+                  "Architecting a self-serve",
+                  "B2B ordering ecosystem around",
+                  "an asynchronous ERP",
                 ]}
               />
             </h1>
             <StaggerItem>
               <p className={cn("max-w-[1108px]", bodyText)}>
-                I designed Yara&rsquo;s Dealer Ordering System, which moves fertiliser orders
+                I designed Yara&rsquo;s Dealer Ordering System, which moves fertilizer orders
                 out of Repsly, a field-sales tool, and into the YaraConnect app dealers
                 already use, and keeps them honest about an order&rsquo;s status when the
                 SunSystems ERP stays silent.
@@ -345,8 +346,8 @@ export default function CaseStudyPage() {
           {overview.map((item) => (
             <StaggerItem key={item.label}>
               <dl className="flex flex-col gap-[13px]">
-                <dt className="text-neutral-400">{item.label}</dt>
-                <dd className="whitespace-pre-line text-neutral-600">{item.value}</dd>
+                <dt className="font-mono text-neutral-400">{item.label}</dt>
+                <dd className="font-mono whitespace-pre-line text-neutral-600">{item.value}</dd>
               </dl>
             </StaggerItem>
           ))}
@@ -356,7 +357,7 @@ export default function CaseStudyPage() {
 
         <div className="mt-16 grid grid-cols-1 gap-12 lg:mt-[87px] lg:grid-cols-[repeat(2,minmax(0,685px))] lg:justify-center lg:gap-x-[110px]">
           <Reveal>
-            <h2 className={sectionTitle}>The Business Challenge</h2>
+            <h2 className={sectionTitle}>The business challenge</h2>
             <div className={cn("mt-[29px] flex flex-col gap-[22px]", bodyText)}>
               <p>
                 Yara&rsquo;s customer support and finance teams were overwhelmed by a highly
@@ -380,7 +381,7 @@ export default function CaseStudyPage() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className={sectionTitle}>The Technical Constraint</h2>
+            <h2 className={sectionTitle}>The technical constraint</h2>
             <div className={cn("mt-[29px] flex flex-col gap-[22px]", bodyText)}>
               <p>
                 The most significant design constraint was the architecture of the ERP,
@@ -392,9 +393,8 @@ export default function CaseStudyPage() {
               </p>
               <p>
                 As a Lead Product Designer, my challenge was to create a seamless, real-time
-                e-commerce experience on the front end taking leverage of our current
-                yaraconnect application while masking a heavily delayed, asynchronous, and
-                fragile backend.
+                e-commerce experience on the front end by building on the existing YaraConnect
+                app, while masking a heavily delayed, asynchronous, and fragile backend.
               </p>
             </div>
           </Reveal>
@@ -427,7 +427,7 @@ export default function CaseStudyPage() {
           </Stagger>
         </Reveal>
 
-        <div className="mx-auto mt-20 flex max-w-[1500px] flex-col gap-20 lg:mt-[170px] lg:gap-[148px]">
+        <div className="mx-auto mt-24 flex max-w-[1500px] flex-col gap-24 lg:mt-[200px] lg:gap-[168px]">
           <section aria-labelledby="roles-title">
             <Reveal>
               <h2 id="roles-title" className={cn(sectionTitle, "lg:text-neutral-500")}>
@@ -451,7 +451,7 @@ export default function CaseStudyPage() {
           <section aria-labelledby="operation-title">
             <Reveal>
               <h2 id="operation-title" className={cn(sectionTitle, "lg:text-neutral-500")}>
-                Understanding new operation model
+                Understanding the new operating model
               </h2>
             </Reveal>
             <ClipReveal className="group mt-8 overflow-hidden rounded-[10px] lg:mt-[93px] lg:ml-[7.53%] lg:w-[82%]">
@@ -467,10 +467,10 @@ export default function CaseStudyPage() {
           </section>
         </div>
 
-        <section aria-labelledby="insights-title" className="mx-auto mt-24 max-w-[1455px] lg:mt-[224px]">
+        <section aria-labelledby="insights-title" className="mx-auto mt-28 max-w-[1455px] lg:mt-[248px]">
           <Reveal>
             <h2 id="insights-title" className={cn(sectionTitle, "lg:text-neutral-500")}>
-              Insights &amp; Design Decisions
+              Insights &amp; design decisions
             </h2>
           </Reveal>
           <Reveal

@@ -111,7 +111,7 @@ export function UserJourney() {
                   marginLeft: step.image.offsetX - step.image.width / 2,
                 }}
               />
-              <figcaption className="mt-[30px] text-center text-sm/[18px] whitespace-pre-line text-neutral-500 sm:text-lg/[22px]">
+              <figcaption className="font-mono mt-[30px] text-center text-sm/[18px] whitespace-pre-line text-neutral-500 sm:text-lg/[22px]">
                 {step.caption}
               </figcaption>
             </figure>

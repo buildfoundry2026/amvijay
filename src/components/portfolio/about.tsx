@@ -17,14 +17,14 @@ export function About() {
         <Reveal>
           <h2
             id="about-title"
-            className="text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.2] text-neutral-300"
+            className="font-display text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.15] font-medium tracking-[-0.03em] text-neutral-300"
           >
             About
           </h2>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <p className="text-base/5 text-neutral-500">
+          <p className="font-mono text-base/5 text-neutral-500">
             {site.role}
             <br />
             {site.availability}
@@ -36,7 +36,7 @@ export function About() {
 
         <Reveal
           delay={0.16}
-          className="max-w-[994px] text-base/5 text-neutral-500 lg:min-h-[200px]"
+          className="max-w-[994px] text-base/[1.55] text-neutral-500 lg:min-h-[200px] lg:text-lg/[1.55]"
         >
           <p>
             In 2011 I made logos and campaign screens. By 2014 I saw that visual

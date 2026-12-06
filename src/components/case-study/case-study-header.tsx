@@ -47,7 +47,7 @@ export function CaseStudyHeader() {
     >
       <div
         className={cn(
-          "mx-auto flex h-5 w-full max-w-[1729px] items-center justify-between gap-6 text-base/5",
+          "font-mono mx-auto flex h-5 w-full max-w-[1729px] items-center justify-between gap-6 text-base/5",
           pagePadding,
           "pr-[clamp(1.5rem,4.844vw,5.234375rem)]"
         )}

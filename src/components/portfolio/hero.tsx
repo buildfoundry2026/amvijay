@@ -17,7 +17,7 @@ const taglines = [
 const TAGLINE_INTERVAL_MS = 3500;
 
 const headlineClass =
-  "text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.2] tracking-[-0.01em]";
+  "font-display text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.15] tracking-[-0.03em] font-medium";
 
 function Tagline({ lines }: { lines: readonly string[] }) {
   let wordIndex = 0;
@@ -93,7 +93,7 @@ export function Hero() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: easeOutExpo, delay: 0.1 }}
-        className="relative z-10 flex flex-col gap-[13px] text-black"
+        className="font-mono relative z-10 flex flex-col gap-[13px] text-black"
       >
         <p className="text-lg/[22px]">{site.greeting}</p>
         <p className="text-xs/4">
