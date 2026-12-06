@@ -165,8 +165,8 @@ function WorkCard({ work }: { work: Work }) {
   return (
     <article className="group cursor-pointer">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-mono text-base/5 text-neutral-700">{work.category}</p>
-        <span className="font-mono flex h-5 w-[61px] shrink-0 items-center justify-center rounded-full text-xs/4 text-neutral-500 outline outline-1 outline-neutral-200">
+        <p className="text-base/5 text-neutral-700">{work.category}</p>
+        <span className="flex h-5 w-[61px] shrink-0 items-center justify-center rounded-full text-xs/4 text-neutral-500 outline outline-1 outline-neutral-200">
           {work.duration}
         </span>
       </div>
