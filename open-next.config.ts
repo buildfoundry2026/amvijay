@@ -1,5 +1,9 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 
-// Dummy cache is fine for this mostly-static portfolio.
-// Add R2 incremental cache later if you need ISR/on-demand revalidation.
-export default defineCloudflareConfig({});
+// buildCommand must call Next directly. If it used `npm run build`, OpenNext
+// would recurse because package.json build is `opennextjs-cloudflare build`
+// (so Cloudflare's default Build command works as-is).
+export default {
+  ...defineCloudflareConfig({}),
+  buildCommand: "npx next build",
+};
