@@ -5,7 +5,7 @@ import { pagePadding, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const linkClass =
-  "font-mono w-fit text-neutral-700 underline-offset-4 transition-colors duration-300 hover:text-neutral-950 hover:underline";
+  "w-fit text-neutral-700 underline-offset-4 transition-colors duration-300 hover:text-neutral-950 hover:underline";
 
 export function SiteFooter() {
   return (

@@ -24,7 +24,7 @@ export function About() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <p className="font-mono text-base/5 text-neutral-500">
+          <p className="text-base/5 text-neutral-500">
             {site.role}
             <br />
             {site.availability}

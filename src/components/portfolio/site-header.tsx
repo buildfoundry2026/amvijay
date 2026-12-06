@@ -123,7 +123,7 @@ export function SiteHeader() {
             transition={{ duration: 0.4, ease: easeOutExpo }}
             aria-label="Primary"
           >
-            <ul className="font-mono flex gap-[clamp(1rem,3.24vw,3.5rem)] text-base/5 whitespace-nowrap">
+            <ul className="flex gap-[clamp(1rem,3.24vw,3.5rem)] text-base/5 whitespace-nowrap">
               {links.map(({ id, label }) => (
                 <li
                   key={id}

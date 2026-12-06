@@ -93,7 +93,7 @@ export function Hero() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: easeOutExpo, delay: 0.1 }}
-        className="font-mono relative z-10 flex flex-col gap-[13px] text-black"
+        className="relative z-10 flex flex-col gap-[13px] text-black"
       >
         <p className="text-lg/[22px]">{site.greeting}</p>
         <p className="text-xs/4">
