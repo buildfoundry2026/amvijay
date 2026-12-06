@@ -134,6 +134,14 @@
   }
 }
 
+/* Clear sticky header (~3.5rem bar) when jumping to in-page anchors. */
+#home,
+#work,
+#about,
+#contact {
+  scroll-margin-top: 4.5rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

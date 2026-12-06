@@ -3,12 +3,10 @@
 import Link from "next/link";
 import {
   motion,
-  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
 } from "motion/react";
-import { useRef, useState } from "react";
 
 import { DownloadCvButton } from "@/components/portfolio/download-cv-button";
 import { easeOutExpo, pagePadding, site } from "@/lib/site";
@@ -21,33 +19,24 @@ const links = [
 ];
 
 export function CaseStudyHeader() {
-  const headerRef = useRef<HTMLElement>(null);
-  const [stuck, setStuck] = useState(false);
   const reduce = useReducedMotion();
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
-
-  useMotionValueEvent(scrollY, "change", () => {
-    const top = headerRef.current?.getBoundingClientRect().top ?? 1;
-    setStuck(top <= 0);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 30,
+    mass: 0.3,
   });
 
   return (
     <motion.header
-      ref={headerRef}
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: easeOutExpo }}
-      className={cn(
-        "sticky top-0 z-50 mt-4 border-b py-5 transition-[background-color,border-color,backdrop-filter] duration-500",
-        stuck
-          ? "border-neutral-200/70 bg-white/75 backdrop-blur-md"
-          : "border-transparent bg-transparent"
-      )}
+      className="sticky top-0 z-50 border-b border-neutral-200/80 bg-[oklch(0.995_0.002_95)]/95 sm:bg-white/80 sm:backdrop-blur-md"
     >
       <div
         className={cn(
-          "font-mono mx-auto flex h-5 w-full max-w-[1729px] items-center justify-between gap-6 text-base/5",
+          "mx-auto flex h-14 w-full max-w-[1729px] items-center justify-between gap-4 text-base/5",
           pagePadding,
           "pr-[clamp(1.5rem,4.844vw,5.234375rem)]"
         )}
@@ -56,17 +45,17 @@ export function CaseStudyHeader() {
           href="/"
           className="shrink-0 text-neutral-700 transition-colors duration-300 hover:text-neutral-950"
         >
-          {site.name.split(" ")[0]}
+          {site.name}
         </Link>
 
-        <div className="flex items-center gap-[clamp(1rem,3.24vw,3.5rem)]">
+        <div className="flex items-center gap-[clamp(0.75rem,2.5vw,3.5rem)]">
           <nav aria-label="Primary">
-            <ul className="flex items-center gap-[clamp(1rem,3.24vw,3.5rem)] whitespace-nowrap">
+            <ul className="flex items-center gap-[clamp(0.75rem,2.5vw,3.5rem)] whitespace-nowrap">
               {links.map((link) => (
-                <li key={link.label} className={cn(link.label !== "Contact" && "hidden md:block")}>
+                <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-neutral-400 transition-colors duration-300 hover:text-neutral-950"
+                    className="text-neutral-500 transition-colors duration-300 hover:text-neutral-950"
                   >
                     {link.label}
                   </Link>
@@ -74,13 +63,7 @@ export function CaseStudyHeader() {
               ))}
             </ul>
           </nav>
-          <motion.div
-            initial={{ opacity: 0, x: 12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: easeOutExpo, delay: 0.2 }}
-          >
-            <DownloadCvButton size="compact" />
-          </motion.div>
+          <DownloadCvButton size="compact" />
         </div>
       </div>
 
@@ -88,10 +71,7 @@ export function CaseStudyHeader() {
         <motion.div
           aria-hidden
           style={{ scaleX: progress }}
-          className={cn(
-            "absolute inset-x-0 -bottom-px h-px origin-left bg-neutral-950 transition-opacity duration-500",
-            stuck ? "opacity-100" : "opacity-0"
-          )}
+          className="absolute inset-x-0 -bottom-px h-px origin-left bg-neutral-950"
         />
       )}
     </motion.header>
