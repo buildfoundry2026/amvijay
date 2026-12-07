@@ -43,7 +43,7 @@ export function CaseStudyHeader() {
       >
         <Link
           href="/"
-          className="inline-flex min-h-11 shrink-0 items-center text-neutral-700 transition-colors duration-300 hover:text-neutral-950"
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center text-neutral-700 transition-colors duration-300 hover:text-neutral-950"
         >
           <span className="md:hidden">{site.name.split(" ")[0]}</span>
           <span className="hidden md:inline">{site.name}</span>
@@ -59,7 +59,7 @@ export function CaseStudyHeader() {
                 >
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-neutral-500 transition-colors duration-300 hover:text-neutral-950"
+                    className="inline-flex min-h-11 min-w-11 items-center text-neutral-600 transition-colors duration-300 hover:text-neutral-950"
                   >
                     {link.label}
                   </Link>

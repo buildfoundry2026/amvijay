@@ -61,7 +61,7 @@ export function SiteHeader() {
       >
         <a
           href="#home"
-          className="inline-flex min-h-11 shrink-0 items-center text-sm text-neutral-800 transition-colors duration-300 hover:text-neutral-950 md:text-base/5"
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center text-sm text-neutral-800 transition-colors duration-300 hover:text-neutral-950 md:text-base/5"
         >
           <span className="md:hidden">{site.name.split(" ")[0]}</span>
           <span className="hidden md:inline">{site.name}</span>
@@ -75,8 +75,8 @@ export function SiteHeader() {
                   href={`#${id}`}
                   aria-current={active === id ? "true" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center transition-colors duration-300 hover:text-neutral-950",
-                    active === id ? "text-neutral-700" : "text-neutral-500"
+                    "inline-flex min-h-11 min-w-11 items-center transition-colors duration-300 hover:text-neutral-950",
+                    active === id ? "text-neutral-950" : "text-neutral-600"
                   )}
                 >
                   {label}

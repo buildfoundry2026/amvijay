@@ -108,7 +108,7 @@ function NoteBox({ note, scaled }: { note: NoteSpec; scaled: boolean }) {
   return (
     <p
       className={cn(
-        "bg-[oklch(59.6%_0.15_294.2)] text-neutral-50",
+        "bg-[oklch(55%_0.15_294.2)] text-neutral-50",
         scaled ? "leading-[1.2857]" : "p-2.5 text-sm/[18px]",
         note.centered && "text-center"
       )}

@@ -59,13 +59,13 @@ export function Hero() {
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
 
+  // One pass only, and none on phones or with reduced motion.
   useEffect(() => {
-    const interval = setInterval(
-      () => setActive((current) => (current + 1) % taglines.length),
-      TAGLINE_INTERVAL_MS
-    );
-    return () => clearInterval(interval);
-  }, []);
+    if (active >= taglines.length - 1) return;
+    if (window.matchMedia("(max-width: 639px), (prefers-reduced-motion: reduce)").matches) return;
+    const timeout = setTimeout(() => setActive(active + 1), TAGLINE_INTERVAL_MS);
+    return () => clearTimeout(timeout);
+  }, [active]);
 
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse") return;

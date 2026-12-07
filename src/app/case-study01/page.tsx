@@ -280,7 +280,7 @@ export default function CaseStudyPage() {
           {overview.map((item) => (
             <StaggerItem key={item.label}>
               <dl className="flex flex-col gap-[13px]">
-                <dt className="font-mono text-neutral-400">{item.label}</dt>
+                <dt className="font-mono text-neutral-500">{item.label}</dt>
                 <dd className="font-mono whitespace-pre-line text-neutral-600">{item.value}</dd>
               </dl>
             </StaggerItem>

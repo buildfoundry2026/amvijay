@@ -129,7 +129,7 @@ export function SelectedWorks() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "0px 0px -12% 0px" }}
         transition={{ duration: 0.8, ease: easeOutExpo }}
-        className="font-display text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.15] font-medium tracking-[-0.03em] text-neutral-300"
+        className="font-display text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.15] font-medium tracking-[-0.03em] text-neutral-500"
       >
         Selected works
       </motion.h2>

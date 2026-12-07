@@ -17,7 +17,7 @@ export function About() {
         <Reveal>
           <h2
             id="about-title"
-            className="font-display text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.15] font-medium tracking-[-0.03em] text-neutral-300"
+            className="font-display text-[clamp(2.125rem,3.47vw,3.75rem)] leading-[1.15] font-medium tracking-[-0.03em] text-neutral-500"
           >
             About
           </h2>

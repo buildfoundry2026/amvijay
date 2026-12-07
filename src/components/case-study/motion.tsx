@@ -180,18 +180,19 @@ export function CountUp({ value, className }: { value: string; className?: strin
   }, [inView, reduce]);
 
   return (
-    <p ref={ref} className={cn("tabular-nums", className)} aria-label={value}>
-      {parts.map((part, index) =>
-        /^\d+$/.test(part) ? (
-          <span key={index} data-count={part} aria-hidden>
-            {part}
-          </span>
-        ) : (
-          <span key={index} aria-hidden>
-            {part}
-          </span>
-        )
-      )}
+    <p ref={ref} className={cn("tabular-nums", className)}>
+      <span className="sr-only">{value}</span>
+      <span aria-hidden>
+        {parts.map((part, index) =>
+          /^\d+$/.test(part) ? (
+            <span key={index} data-count={part}>
+              {part}
+            </span>
+          ) : (
+            <span key={index}>{part}</span>
+          )
+        )}
+      </span>
     </p>
   );
 }
