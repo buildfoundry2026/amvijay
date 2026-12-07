@@ -19,7 +19,7 @@ import {
 } from "@/components/case-study/motion";
 import { Reveal } from "@/components/portfolio/reveal";
 import { SiteFooter } from "@/components/portfolio/site-footer";
-import { pagePadding } from "@/lib/site";
+import { pagePadding, sharedOpenGraph } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const caseStudy02Title = "A self-serve B2B ordering ecosystem around an asynchronous ERP";
@@ -30,18 +30,11 @@ export const metadata: Metadata = {
   title: caseStudy02Title,
   description: caseStudy02Description,
   openGraph: {
+    ...sharedOpenGraph,
     type: "article",
     title: caseStudy02Title,
     description: caseStudy02Description,
     url: "/case-study02",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Vijay Kumar — Lead Product Designer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",

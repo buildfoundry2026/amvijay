@@ -15,7 +15,7 @@ import {
 import { UserJourney } from "@/components/case-study/user-journey";
 import { Reveal } from "@/components/portfolio/reveal";
 import { SiteFooter } from "@/components/portfolio/site-footer";
-import { pagePadding } from "@/lib/site";
+import { pagePadding, sharedOpenGraph } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const caseStudy01Title = "From a fertilizer catalog to a service-to-sales platform";
@@ -26,18 +26,11 @@ export const metadata: Metadata = {
   title: caseStudy01Title,
   description: caseStudy01Description,
   openGraph: {
+    ...sharedOpenGraph,
     type: "article",
     title: caseStudy01Title,
     description: caseStudy01Description,
     url: "/case-study01",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Vijay Kumar — Lead Product Designer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",

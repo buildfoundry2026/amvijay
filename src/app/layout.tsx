@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Mono, DM_Sans, Space_Grotesk } from "next/font/google";
 
 import { MotionProvider } from "@/components/portfolio/motion-provider";
-import { site, siteUrl } from "@/lib/site";
+import { sharedOpenGraph, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -34,20 +34,11 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   openGraph: {
+    ...sharedOpenGraph,
     type: "website",
-    locale: "en_IN",
-    siteName: site.name,
     title,
     description: site.description,
     url: "/",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Vijay Kumar — Lead Product Designer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",

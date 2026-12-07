@@ -16,7 +16,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px 80px",
           background:
-            "radial-gradient(ellipse 90% 70% at 50% -20%, rgba(245, 236, 214, 0.9), transparent 65%), radial-gradient(ellipse 50% 45% at 100% 0%, rgba(210, 230, 240, 0.45), transparent 60%), #faf9f5",
+            "radial-gradient(ellipse 90% 70% at 50% -20%, rgba(245, 236, 214, 0.9), rgba(245, 236, 214, 0) 65%), radial-gradient(ellipse 50% 45% at 100% 0%, rgba(210, 230, 240, 0.45), rgba(210, 230, 240, 0) 60%), #faf9f5",
           color: "#171717",
           fontFamily: "ui-sans-serif, system-ui, sans-serif",
         }}

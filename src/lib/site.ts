@@ -1,5 +1,5 @@
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vijay.buildfoundry2026.workers.dev";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vijay.konduru.workers.dev";
 
 export const site = {
   name: "Vijay Kumar",
@@ -16,6 +16,20 @@ export const site = {
     fileName: "Vijay-Kumar-CV.pdf",
   },
 } as const;
+
+// A page's `openGraph` replaces the layout's instead of merging, so spread this into each.
+export const sharedOpenGraph = {
+  siteName: site.name,
+  locale: "en_IN",
+  images: [
+    {
+      url: "/opengraph-image",
+      width: 1200,
+      height: 630,
+      alt: "Vijay Kumar — Lead Product Designer",
+    },
+  ],
+};
 
 export const pagePadding = "px-[clamp(1.5rem,5.44vw,5.875rem)]";
 
