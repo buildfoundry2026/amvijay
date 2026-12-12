@@ -102,7 +102,7 @@ type Solution = {
   title: string;
   description: string;
   color: string;
-  actions: string[];
+  actions: { label: string; href?: string }[];
   imageFirst: boolean;
   /** Space between the image and the text, as padding on the text column. */
   textInset: string;
@@ -126,7 +126,14 @@ const solutions: Solution[] = [
     description:
       "Farmers find a service, book it with pre-filled details, and see advice and recommended products afterwards.",
     color: "oklch(73.3% 0.105 213.2)",
-    actions: ["App Store", "Play Store", "View Figma flow"],
+    actions: [
+      { label: "App Store", href: "https://apps.apple.com/in/app/yarafarmcare/id6514303707" },
+      {
+        label: "Play Store",
+        href: "https://play.google.com/store/apps/details?id=com.yara.farmhealth.production&pcampaignid=web_share",
+      },
+      { label: "View Figma flow" },
+    ],
     imageFirst: true,
     textInset: "lg:pl-[46px]",
     textGap: "gap-5",
@@ -146,7 +153,10 @@ const solutions: Solution[] = [
     description:
       "Agronomists accept, confirm a time, capture photos and notes, recommend products, and complete—one job at a time.",
     color: "oklch(74.2% 0.185 151.2)",
-    actions: ["App Store", "Play Store", "View Figma flow"],
+    actions: [
+      { label: "App Store", href: "https://apps.apple.com/vn/app/yarafieldforce/id6774108202" },
+      { label: "View Figma flow" },
+    ],
     imageFirst: false,
     textInset: "lg:pr-[46px]",
     textGap: "gap-[30px]",
@@ -166,7 +176,7 @@ const solutions: Solution[] = [
     description:
       "Admins build the service catalog, choose how each service is fulfilled, assign bookings, and track every status.",
     color: "oklch(59.6% 0.15 294.2)",
-    actions: ["Watch recording", "View Figma flow"],
+    actions: [{ label: "Watch recording" }, { label: "View Figma flow" }],
     imageFirst: true,
     textInset: "lg:pl-[79px] lg:-mr-[33px]",
     textGap: "gap-[30px]",
@@ -446,7 +456,9 @@ export default function CaseStudyPage() {
                   </p>
                   <div className="flex flex-wrap gap-5">
                     {solution.actions.map((action) => (
-                      <OutlineButton key={action}>{action}</OutlineButton>
+                      <OutlineButton key={action.label} href={action.href}>
+                        {action.label}
+                      </OutlineButton>
                     ))}
                   </div>
                 </Reveal>
